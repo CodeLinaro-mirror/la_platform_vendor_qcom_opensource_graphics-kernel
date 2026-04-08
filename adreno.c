@@ -4314,10 +4314,13 @@ static const struct dev_pm_ops adreno_pm_ops = {
 	.thaw = adreno_hibernation_resume,
 	.poweroff = adreno_hibernation_suspend,
 	.restore = adreno_hibernation_resume,
+	.runtime_suspend = adreno_pm_suspend,
+	.runtime_resume = adreno_pm_resume,
 };
 #else
 static const struct dev_pm_ops adreno_pm_ops = {
 	SET_SYSTEM_SLEEP_PM_OPS(adreno_pm_suspend, adreno_pm_resume)
+	SET_RUNTIME_PM_OPS(adreno_pm_suspend, adreno_pm_resume, NULL)
 };
 #endif /* IS_ENABLED(CONFIG_QCOM_KGSL_HIBERNATION) */
 

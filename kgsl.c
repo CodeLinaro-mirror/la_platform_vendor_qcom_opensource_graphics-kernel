@@ -2995,6 +2995,11 @@ static long _gpuobj_map_dma_buf(struct kgsl_device *device,
 		KGSL_MEMFLAGS_FORCE_32BIT |
 		KGSL_MEMFLAGS_GUARD_PAGE;
 
+	/* Protect EGLImage imports from GPU prefetch beyond the mapped buffer. */
+	if (FIELD_GET(KGSL_MEMTYPE_MASK, param->flags) == KGSL_MEMTYPE_EGL_IMAGE) {
+		param->flags |= KGSL_MEMFLAGS_GUARD_PAGE;
+	}
+
 	kgsl_memdesc_init(device, &entry->memdesc, param->flags);
 
 	/*

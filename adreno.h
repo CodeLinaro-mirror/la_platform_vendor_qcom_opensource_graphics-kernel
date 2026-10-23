@@ -726,6 +726,8 @@ struct adreno_device {
 	bool minbw_enabled;
 	/** @preempt_override: True if command line param enables preemption */
 	bool preempt_override;
+	/** @preemption_disabled_in_dt: True if DT property disables preemption */
+	bool preemption_disabled_in_dt;
 	struct kgsl_memdesc *profile_buffer;
 	unsigned int profile_index;
 	struct kgsl_memdesc *pwrup_reglist;
@@ -1808,6 +1810,9 @@ static inline bool adreno_is_fast_context_destroy_enabled(
  */
 static inline bool adreno_preemption_feature_set(struct adreno_device *adreno_dev)
 {
+	if (adreno_dev->preemption_disabled_in_dt)
+		return false;
+
 	return ADRENO_FEATURE(adreno_dev, ADRENO_PREEMPTION) || adreno_dev->preempt_override;
 }
 

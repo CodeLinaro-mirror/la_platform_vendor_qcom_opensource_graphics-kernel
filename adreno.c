@@ -1471,6 +1471,9 @@ int adreno_device_probe(struct platform_device *pdev,
 
 	adreno_update_soc_hw_revision_quirks(adreno_dev, pdev);
 
+	adreno_dev->preemption_disabled_in_dt = of_property_read_bool(pdev->dev.of_node,
+			"qcom,disable-preemption");
+
 	status = adreno_read_fuse(pdev, "speed_bin");
 	if (status < 0)
 		goto err;

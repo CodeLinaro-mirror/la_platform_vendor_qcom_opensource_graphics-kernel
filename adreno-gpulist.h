@@ -996,6 +996,7 @@ static const struct adreno_a6xx_core adreno_gpu_core_a619_bourtzi = {
 	.protected_regs = a630_protected_regs,
 	.gx_cpr_toggle = true,
 	.highest_bank_bit = 15,
+	.ctxt_record_size = 780 * 1024,
 };
 
 static const struct kgsl_regmap_list a620_hwcg_regs[] = {

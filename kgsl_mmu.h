@@ -114,11 +114,11 @@ struct kgsl_mmu_ops {
 	int (*mmu_init_pt)(struct kgsl_mmu *mmu, struct kgsl_pagetable *pt);
 	struct kgsl_pagetable * (*mmu_getpagetable)(struct kgsl_mmu *mmu,
 			unsigned long name);
-	void (*mmu_map_global)(struct kgsl_mmu *mmu,
+	int (*mmu_map_global)(struct kgsl_mmu *mmu,
 		struct kgsl_memdesc *memdesc, u32 padding);
 	int (*mmu_reserve_global_gpuaddr)(struct kgsl_mmu *mmu, struct kgsl_memdesc *memdesc,
 			u32 padding);
-	void (*mmu_send_tlb_hint)(struct kgsl_mmu *mmu, bool hint);
+	void (*mmu_send_tlb_hint)(struct kgsl_mmu *mmu, bool skip);
 	void (*mmu_sysfs_init)(struct kgsl_mmu *mmu);
 };
 
@@ -372,10 +372,10 @@ kgsl_mmu_pagetable_get_ttbr0(struct kgsl_pagetable *pagetable)
 	return 0;
 }
 
-static inline void kgsl_mmu_send_tlb_hint(struct kgsl_mmu *mmu, bool hint)
+static inline void kgsl_mmu_send_tlb_hint(struct kgsl_mmu *mmu, bool skip)
 {
 	if (MMU_OP_VALID(mmu, mmu_send_tlb_hint))
-		return mmu->mmu_ops->mmu_send_tlb_hint(mmu, hint);
+		return mmu->mmu_ops->mmu_send_tlb_hint(mmu, skip);
 }
 
 /**
@@ -397,8 +397,10 @@ int kgsl_mmu_reserve_global_gpuaddr(struct kgsl_device *device,
  * @padding: Any padding to add to the end of the VA allotment (in bytes)
  *
  * Map a buffer as globally accessible in all pagetable contexts
+ *
+ * Return: 0 on success and negative error on failure
  */
-void kgsl_mmu_map_global(struct kgsl_device *device,
+int kgsl_mmu_map_global(struct kgsl_device *device,
 		struct kgsl_memdesc *memdesc, u32 padding);
 
 /**

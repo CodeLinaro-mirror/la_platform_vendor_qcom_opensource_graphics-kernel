@@ -61,8 +61,13 @@ static int kgsl_memdesc_get_reclaimed_pages(struct kgsl_mem_entry *entry)
 			atomic_dec(&entry->priv->unpinned_page_count);
 		} else
 			put_page(page);
-		mutex_unlock(&memdesc->lock);
+		/* Keep the lock held: loop invariant is "locked at
+		 * iteration start", so consecutive missing pages no
+		 * longer unlock a mutex this thread does not hold.
+		 */
 	}
+
+	mutex_unlock(&memdesc->lock);
 
 	ret = kgsl_mmu_map(memdesc->pagetable, memdesc);
 	if (ret)

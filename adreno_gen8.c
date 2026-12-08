@@ -2317,7 +2317,8 @@ int gen8_perfcounter_update(struct adreno_device *adreno_dev,
 	}
 
 	/* Ensure there is enough space in the reglist buffer for new triplets */
-	if ((start_offset == -1) && ((offset + (pending_triplets * 3) + lock_size_dwords) >=
+	if ((start_offset == -1) &&
+		((offset + (pending_triplets * 3) + lock_size_dwords) >=
 		reglist_size_dwords)) {
 		return -ENOSPC;
 	}
